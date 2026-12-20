@@ -1,0 +1,8 @@
+{
+  "scope": "原生错误边界捕获器，将 POSIX errno 分类为可重试/权限/资源缺失等语义类并清零线程错误槽。",
+  "domain": "errno 值 -1..24 与边界调用返回码共 40 组错误捕获与清零验证。",
+  "mutant": [
+    "    if raw_errno < 0 || raw_errno > 255 {",
+    "    if raw_errno <= 0 || raw_errno > 255 {"
+  ]
+}
