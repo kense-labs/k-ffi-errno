@@ -11,5 +11,9 @@ fn main() {
     let bad = ffi_errno::capture_error(slot, -3);
     assert(!bad.ok && bad.rc == 1);
     assert(ffi_errno::errno_diagnostic(bad.rc) == "errno value out of valid POSIX range");
+    let e22 = ffi_errno::capture_error(slot, 22);
+    assert(e22.ok && e22.kind == 4 && !e22.retryable);
+    let e99 = ffi_errno::capture_error(slot, 99);
+    assert(e99.ok && e99.kind == 5 && !e99.retryable);
     print("E2E OK");
 }
