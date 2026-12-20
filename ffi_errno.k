@@ -1,7 +1,7 @@
 namespace ffi_errno;
 
 import std;
-import .internal.core;
+import .internal.ffi_errno_core;
 
 struct ErrorSlot {
     last_errno:     i64 = 0,
@@ -25,7 +25,7 @@ fn capture_error(slot: ErrorSlot&, raw_errno: i64) -> CapturedError {
     if raw_errno < 0 || raw_errno > 255 {
         return CapturedError { ok: false, rc: 1, .. };
     }
-    let kind = core::classify_errno(raw_errno);
+    let kind = ffi_errno_core::classify_errno(raw_errno);
     slot.last_errno = 0;
     slot.captured_count += 1;
     return CapturedError {

@@ -1,4 +1,4 @@
-namespace core;
+namespace ffi_errno_core;
 
 import std;
 
