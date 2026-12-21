@@ -16,12 +16,12 @@ struct CapturedError {
     retryable: bool = false,
 }
 
-fn errno_diagnostic(rc: i64) -> const u8[:] {
+inline fn errno_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "errno value out of valid POSIX range";
 }
 
-fn capture_error(slot: ErrorSlot&, raw_errno: i64) -> CapturedError {
+inline fn capture_error(slot: ErrorSlot&, raw_errno: i64) -> CapturedError {
     if raw_errno < 0 || raw_errno > 255 {
         return CapturedError { ok: false, rc: 1, .. };
     }
